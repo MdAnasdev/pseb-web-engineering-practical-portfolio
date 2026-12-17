@@ -1,0 +1,120 @@
+{% extends 'employees/base.html' %}
+
+{% block title %}Confirm Deletion | CampusFlow{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-3">
+
+    <div class="mb-4">
+        <span class="eyebrow">RECORD MANAGEMENT</span>
+        <h2 class="mt-2">Confirm Deletion</h2>
+        <p class="text-muted">
+            Review the record carefully before proceeding.
+        </p>
+    </div>
+
+    <div class="delete-card">
+
+        <div class="delete-icon">
+            <i class="bi bi-trash3-fill"></i>
+        </div>
+
+        <h3>Delete {{ record_type }}?</h3>
+
+        <p class="delete-description">
+            You are about to permanently delete this
+            {{ record_type|lower }} record.
+            This action cannot be undone.
+        </p>
+
+        <div class="delete-record">
+            <div class="record-label">RECORD DETAILS</div>
+
+            <div class="record-name">
+                {{ record_name }}
+            </div>
+
+            {% for label, value in record_details %}
+                <div class="record-detail">
+                    <span>{{ label }}</span>
+                    <strong>{{ value }}</strong>
+                </div>
+            {% endfor %}
+        </div>
+
+        {% if warning %}
+            <div class="delete-warning">
+                <i class="bi bi-exclamation-triangle-fill"></i>
+                <span>{{ warning }}</span>
+            </div>
+        {% endif %}
+
+        {% if error %}
+            <div class="alert alert-danger mt-3" role="alert">
+                <i class="bi bi-exclamation-circle-fill me-2"></i>
+                {{ error }}
+            </div>
+        {% endif %}
+
+        {% if can_delete %}
+            <form method="POST" class="delete-form">
+                {% csrf_token %}
+
+                <div class="confirmation-box">
+                    <label class="form-label">
+                        Type <strong>{{ record_name }}</strong> below to confirm:
+                    </label>
+
+                    <input
+                        type="text"
+                        name="confirmation_text"
+                        class="form-control"
+                        placeholder="Enter exact {{ record_type|lower }} name"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <div class="form-check mt-3">
+                        <input
+                            class="form-check-input"
+                            type="checkbox"
+                            name="confirm_delete"
+                            value="yes"
+                            id="confirmDelete"
+                            required
+                        >
+                        <label class="form-check-label"
+                               for="confirmDelete">
+                            I understand that this action is permanent.
+                        </label>
+                    </div>
+                </div>
+
+                <div class="delete-actions">
+                    <a href="{% url cancel_url %}"
+                       class="btn btn-light">
+                        <i class="bi bi-arrow-left me-1"></i>
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash3 me-1"></i>
+                        Confirm Delete
+                    </button>
+                </div>
+            </form>
+        {% else %}
+            <div class="delete-actions">
+                <a href="{% url cancel_url %}" class="btn btn-primary">
+                    <i class="bi bi-arrow-left me-1"></i>
+                    Back to {{ record_type }}s
+                </a>
+            </div>
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

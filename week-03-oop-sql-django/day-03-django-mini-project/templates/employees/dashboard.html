@@ -1,0 +1,109 @@
+{% extends 'employees/base.html' %}
+
+{% block title %}Dashboard | EduManage{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <div>
+        <span class="eyebrow">OVERVIEW</span>
+        <h2>Dashboard</h2>
+        <p>Here's what's happening across your institution.</p>
+    </div>
+    <div class="date-chip"><i class="bi bi-calendar3"></i> Management Overview</div>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-top">
+            <span>Total Departments</span>
+            <div class="stat-icon purple"><i class="bi bi-diagram-3-fill"></i></div>
+        </div>
+        <h2>{{ total_departments }}</h2>
+        <small>Registered departments</small>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <span>Total Employees</span>
+            <div class="stat-icon blue"><i class="bi bi-people-fill"></i></div>
+        </div>
+        <h2>{{ total_employees }}</h2>
+        <small>Registered employees</small>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <span>System Status</span>
+            <div class="stat-icon green"><i class="bi bi-check-circle-fill"></i></div>
+        </div>
+        <h2 class="status-text">Active</h2>
+        <small>Management system operational</small>
+    </div>
+</div>
+
+<div class="quick-actions">
+    <div class="section-heading">
+        <div>
+            <h4>Quick Actions</h4>
+            <p>Manage your institution efficiently.</p>
+        </div>
+    </div>
+
+    <div class="action-grid">
+        <a href="{% url 'department_add' %}" class="action-card">
+            <div class="action-icon purple"><i class="bi bi-plus-lg"></i></div>
+            <div><strong>Add Department</strong><small>Create a new department</small></div>
+            <i class="bi bi-arrow-up-right action-arrow"></i>
+        </a>
+
+        <a href="{% url 'employee_add' %}" class="action-card">
+            <div class="action-icon blue"><i class="bi bi-person-plus-fill"></i></div>
+            <div><strong>Add Employee</strong><small>Register a new employee</small></div>
+            <i class="bi bi-arrow-up-right action-arrow"></i>
+        </a>
+
+        <a href="{% url 'department_list' %}" class="action-card">
+            <div class="action-icon orange"><i class="bi bi-building"></i></div>
+            <div><strong>View Departments</strong><small>Explore all departments</small></div>
+            <i class="bi bi-arrow-up-right action-arrow"></i>
+        </a>
+    </div>
+</div>
+
+<div class="data-panel">
+    <div class="section-heading">
+        <div>
+            <h4>Recent Employees</h4>
+            <p>Recently registered employees.</p>
+        </div>
+        <a href="{% url 'employee_list' %}" class="view-link">View all <i class="bi bi-arrow-right"></i></a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table custom-table align-middle">
+            <thead>
+                <tr>
+                    <th>EMPLOYEE</th>
+                    <th>DESIGNATION</th>
+                    <th>DEPARTMENT</th>
+                    <th>EMAIL</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for employee in recent_employees %}
+                <tr>
+                    <td><strong>{{ employee.name }}</strong></td>
+                    <td>{{ employee.designation }}</td>
+                    <td><span class="department-tag">{{ employee.department.name }}</span></td>
+                    <td>{{ employee.email }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="4" class="empty-state">No employees registered yet. Add your first employee to get started.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
