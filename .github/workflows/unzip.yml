@@ -1,0 +1,18 @@
+name: Unzip portfolio
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o pseb-web-engineering-practical-portfolio-clean.zip
+          cp -r pseb-web-engineering-practical-portfolio/. .
+          rm -rf pseb-web-engineering-practical-portfolio pseb-web-engineering-practical-portfolio-clean.zip .github/workflows/unzip.yml
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "Extract portfolio files"
+          git push
