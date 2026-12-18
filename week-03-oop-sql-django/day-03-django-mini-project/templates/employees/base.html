@@ -45,26 +45,36 @@
                     </a>
                 </li>
 
+                {% if perms.employees.view_department %}
                 <li class="nav-item">
                     <a class="nav-link {% if 'department' in request.resolver_match.url_name %}active{% endif %}"
                        href="{% url 'department_list' %}">
                         <i class="bi bi-diagram-3 me-1"></i> Departments
                     </a>
                 </li>
+                {% endif %}
 
+                {% if perms.employees.view_employee %}
                 <li class="nav-item">
                     <a class="nav-link {% if 'employee' in request.resolver_match.url_name %}active{% endif %}"
                        href="{% url 'employee_list' %}">
                         <i class="bi bi-people me-1"></i> Employees
                     </a>
                 </li>
+                {% endif %}
 
             </ul>
 
             <div class="d-flex align-items-center gap-2">
-                <span class="navbar-text small text-muted">
-                    Department & Employee Portal
-                </span>
+                {% if user.is_authenticated %}
+                    <span class="navbar-text small">{{ user.username }}</span>
+                    <form method="post" action="{% url 'logout' %}" class="d-inline">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-outline-primary btn-sm">Logout</button>
+                    </form>
+                {% else %}
+                    <a class="btn btn-outline-primary btn-sm" href="{% url 'login' %}">Login</a>
+                {% endif %}
             </div>
 
         </div>

@@ -7,13 +7,14 @@
 <div class="welcome-section">
     <div>
         <span class="eyebrow">OVERVIEW</span>
-        <h2>Dashboard</h2>
+        <h2>Welcome, {{ user.username }}</h2>
         <p>Here's what's happening across your institution.</p>
     </div>
     <div class="date-chip"><i class="bi bi-calendar3"></i> Management Overview</div>
 </div>
 
 <div class="stats-grid">
+{% if perms.employees.view_department %}
     <div class="stat-card">
         <div class="stat-top">
             <span>Total Departments</span>
@@ -22,7 +23,9 @@
         <h2>{{ total_departments }}</h2>
         <small>Registered departments</small>
     </div>
+{% endif %}
 
+{% if perms.employees.view_employee %}
     <div class="stat-card">
         <div class="stat-top">
             <span>Total Employees</span>
@@ -31,6 +34,7 @@
         <h2>{{ total_employees }}</h2>
         <small>Registered employees</small>
     </div>
+{% endif %}
 
     <div class="stat-card">
         <div class="stat-top">
@@ -51,27 +55,27 @@
     </div>
 
     <div class="action-grid">
-        <a href="{% url 'department_add' %}" class="action-card">
+        {% if perms.employees.add_department %}<a href="{% url 'department_add' %}" class="action-card">
             <div class="action-icon purple"><i class="bi bi-plus-lg"></i></div>
             <div><strong>Add Department</strong><small>Create a new department</small></div>
             <i class="bi bi-arrow-up-right action-arrow"></i>
-        </a>
+        </a>{% endif %}
 
-        <a href="{% url 'employee_add' %}" class="action-card">
+        {% if perms.employees.add_employee %}<a href="{% url 'employee_add' %}" class="action-card">
             <div class="action-icon blue"><i class="bi bi-person-plus-fill"></i></div>
             <div><strong>Add Employee</strong><small>Register a new employee</small></div>
             <i class="bi bi-arrow-up-right action-arrow"></i>
-        </a>
+        </a>{% endif %}
 
-        <a href="{% url 'department_list' %}" class="action-card">
+        {% if perms.employees.view_department %}<a href="{% url 'department_list' %}" class="action-card">
             <div class="action-icon orange"><i class="bi bi-building"></i></div>
             <div><strong>View Departments</strong><small>Explore all departments</small></div>
             <i class="bi bi-arrow-up-right action-arrow"></i>
-        </a>
+        </a>{% endif %}
     </div>
 </div>
 
-<div class="data-panel">
+{% if perms.employees.view_employee %}<div class="data-panel">
     <div class="section-heading">
         <div>
             <h4>Recent Employees</h4>
@@ -105,5 +109,6 @@
         </table>
     </div>
 </div>
+{% endif %}
 
 {% endblock %}
