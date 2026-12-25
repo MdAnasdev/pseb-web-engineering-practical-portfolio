@@ -257,3 +257,11 @@ The goal is to develop a stronger understanding of web engineering through consi
 **Track:** Web Engineering
 
 </div>
+
+---
+
+## Learning Log
+
+### 26 Dec 2026 — PSEB Week 5: Django Authentication
+
+Today I continued with PSEB Week 5 and focused on Django authentication. I reviewed how Django handles users, login and logout, and protecting views so that only signed-in users can access them. Next, I will apply these concepts in a small practical exercise and test the full sign-in flow.
