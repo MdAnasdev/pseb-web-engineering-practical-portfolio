@@ -265,3 +265,13 @@ The goal is to develop a stronger understanding of web engineering through consi
 ### 26 Dec 2026 — PSEB Week 5: Django Authentication
 
 Today I continued with PSEB Week 5 and focused on Django authentication. I reviewed how Django handles users, login and logout, and protecting views so that only signed-in users can access them. Next, I will apply these concepts in a small practical exercise and test the full sign-in flow.
+
+---
+
+## Projects
+
+- **Week 1 — HTML and CSS:** layout, styling and responsive page practice (`week-01-html-css/`).
+- **Week 2 — Python:** core Python concepts and small practical exercises (`week-02-python/`).
+- **Week 3 — OOP, SQL and Django:** object-oriented programming, relational database concepts and a Django management application (`week-03-oop-sql-django/`).
+- **Python practice:** standalone function examples (`python-practice/`).
+- **Study notes:** short notes on Django authentication and SQL basics (`notes/`).
